@@ -1,0 +1,21 @@
+{
+  "name": "seatify-js",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "build": "pnpm --recursive run build",
+    "check": "tsc --noEmit",
+    "check:examples": "tsc --project examples",
+    "test": "vitest run",
+    "test:package": "node --test packages/node/test/package.test.mjs",
+    "test:electron": "node packages/electron/test/run.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^45.0.0",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.0",
+    "vitest": "^5.1.0"
+  }
+}

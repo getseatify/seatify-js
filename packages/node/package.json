@@ -1,0 +1,41 @@
+{
+  "name": "@seatify/node",
+  "version": "0.1.0",
+  "description": "Add license keys, trials and update checks to a Node.js program with Seatify.",
+  "keywords": [
+    "seatify",
+    "license",
+    "license-key",
+    "licensing",
+    "software-licensing",
+    "trial",
+    "node"
+  ],
+  "license": "MIT",
+  "homepage": "https://seatify.dev",
+  "bugs": "https://github.com/getseatify/seatify-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getseatify/seatify-js.git",
+    "directory": "packages/node"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown"
+  }
+}

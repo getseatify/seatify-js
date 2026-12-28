@@ -1,0 +1,8 @@
+{
+  "name": "seatify-example-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@seatify/node": "workspace:*"
+  }
+}

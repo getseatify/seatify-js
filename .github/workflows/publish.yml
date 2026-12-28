@@ -1,0 +1,51 @@
+name: Publish
+
+# Run this workflow on the tag of the release. The environment npm asks for an approval.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Compare the versions with the tag
+        run: |
+          for package in node electron; do
+            test "$(node -p "require('./packages/$package/package.json').version")" = "$GITHUB_REF_NAME"
+          done
+
+      - name: Install the dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm check && pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # npm does not replace the workspace version of @seatify/node, so pnpm packs the files.
+      - name: Pack
+        run: |
+          pnpm --dir packages/node pack --out "$RUNNER_TEMP/node.tgz"
+          pnpm --dir packages/electron pack --out "$RUNNER_TEMP/electron.tgz"
+
+      - name: Publish
+        run: |
+          npm publish "$RUNNER_TEMP/node.tgz" --access public
+          npm publish "$RUNNER_TEMP/electron.tgz" --access public
