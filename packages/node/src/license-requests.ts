@@ -138,7 +138,7 @@ export interface LicenseCheckOut {
 
   /**
    * The date that the License API signed the answer. You can store it as the latest time that the
-   * application has seen.
+   * application has read.
    */
   signedAt: Date;
 }

@@ -27,7 +27,7 @@ export interface UpdateRequest {
   device?: Device | undefined;
 
   /**
-   * The channel that the check uses. The check sees this channel and every more stable channel. The
+   * The channel that the check uses. The check covers this channel and every more stable channel. The
    * default is the channel of `version`.
    */
   channel?: ReleaseChannel | undefined;
@@ -162,8 +162,8 @@ export interface Artifact {
 /**
  * The channel of a release.
  *
- * An update check sees its channel and every more stable channel. The channel `dev` sees only dev
- * releases. A channel that this version of the SDK does not know has the text that the API sent.
+ * An update check covers its channel and every more stable channel. The channel `dev` contains only dev
+ * releases. A channel that is not in this version of the SDK has the text that the API sent.
  *
  * - `stable`: Releases without a pre-release part, such as 2.1.0.
  * - `rc`: Release candidates, such as 2.1.0-rc.1.
@@ -181,7 +181,7 @@ export type ReleaseChannel =
   | (string & {});
 
 /**
- * The platform of an {@link Artifact}. A platform that this version of the SDK does not know has the text
+ * The platform of an {@link Artifact}. A platform that is not in this version of the SDK has the text
  * that the API sent.
  */
 export type Platform =
@@ -196,8 +196,8 @@ export type Platform =
 
 /**
  * The architecture of an {@link Artifact}. The value `universal` is a build that runs on more than one
- * architecture, such as a universal macOS application. An architecture that this version of the SDK does
- * not know has the text that the API sent.
+ * architecture, such as a universal macOS application. An architecture that is not in this version of the
+ * SDK has the text that the API sent.
  */
 export type Architecture =
   | "amd64"

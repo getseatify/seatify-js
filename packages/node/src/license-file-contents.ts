@@ -72,7 +72,7 @@ export interface LicenseFileLicense {
   trial: boolean;
 }
 
-/** The rules that decide what happens after the expiry date of the license. */
+/** The rules that define what happens after the expiry date of the license. */
 export interface LicenseFileExpiration {
   /** The After expiry rule of the policy. */
   strategy: ExpirationStrategy;
@@ -85,9 +85,9 @@ export interface LicenseFileExpiration {
 }
 
 /**
- * The After expiry rule of a policy. The rule decides whether an expired license can still be used.
+ * The After expiry rule of a policy. The rule defines whether an expired license can still be used.
  *
- * The API can get new rules. A rule that this version of the SDK does not know has the text that the API
+ * The API can get new rules. A rule that is not in this version of the SDK has the text that the API
  * sent, and the SDK handles it like `expire`.
  *
  * - `expire`: An expired license cannot be used.

@@ -138,7 +138,7 @@ When `startTrial` cannot reach Seatify, the call fails, and the manager tries th
 
 `lastError` has the error of the latest validation. While the license file is valid, a failed validation does not change the state.
 
-Call `notifyNetworkAvailable` when your program knows that the network came back. The manager then immediately runs the work that failed on the network.
+Call `notifyNetworkAvailable` when your program detects that the network came back. The manager then immediately runs the work that failed on the network.
 
 ### The stored license
 

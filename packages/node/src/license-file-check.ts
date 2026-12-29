@@ -8,7 +8,7 @@ const maxClockSkewMs = 300_000;
 
 export interface LicenseFileCheckOptions {
   /**
-   * The latest time that the application has seen. Leave it out when the application has stored no time
+   * The latest time that the application has read. Leave it out when the application has stored no time
    * yet.
    */
   latestSeenAt?: Date | undefined;
@@ -38,7 +38,7 @@ export interface LicenseFileCheck {
   reason: LicenseReason | null;
 
   /**
-   * The latest time that the application has seen. Store it, and pass it to the next check.
+   * The latest time that the application has read. Store it, and pass it to the next check.
    */
   latestSeenAt: Date;
 }
