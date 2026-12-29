@@ -1,8 +1,8 @@
 /**
  * The cause of a refused answer. A refused answer is a result and not an error.
  *
- * The API can get new reasons. A reason that this version of the SDK does not know has the text that
- * the API sent.
+ * The API can get new reasons. A reason that is not in this version of the SDK has the text that the API
+ * sent.
  *
  * - `license_not_found`: No license has this key. Ask the user to check the key.
  * - `product_mismatch`: The license belongs to another product than the publishable key. Ask the user to

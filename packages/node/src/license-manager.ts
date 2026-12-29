@@ -122,7 +122,7 @@ export interface ImportLicenseRequest {
   licenseFile: string;
 
   /**
-   * The latest time that the application has seen. Leave it out when the application has not stored one.
+   * The latest time that the application has read. Leave it out when the application has not stored one.
    */
   latestSeenAt?: Date | undefined;
 }
@@ -288,7 +288,7 @@ export class LicenseManager {
   }
 
   /**
-   * Loads the stored license and decides the state. The manager then keeps the license valid in the
+   * Loads the stored license and sets the state. The manager then keeps the license valid in the
    * background until {@link LicenseManager.stop}.
    *
    * A valid license file grants access without waiting for the network. The manager then validates the license

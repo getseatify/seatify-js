@@ -53,7 +53,7 @@ export type SeatifyErrorCode =
  * - `licenseFileExpired`: The lifetime of the license file has ended. Ask the user to connect to the
  *   internet. The next check-out gives a new file. See {@link LicenseFileExpiredError}.
  * - `clockMovedBack`: The clock of the device shows a time that is earlier than a time that the
- *   application has already seen. Do not use the license file until the clock is correct or the License
+ *   application has already read. Do not use the license file until the clock is correct or the License
  *   API can be reached. See {@link ClockMovedBackError}.
  * - `invalidArtifact`: The downloaded file is not the file of the release, or no embedded key has the
  *   key ID of its signature. Delete the file, and do not install it.
@@ -153,12 +153,12 @@ export class LicenseFileExpiredError extends SeatifyError {
   }
 }
 
-/** The `clockMovedBack` error with the time that was seen. */
+/** The `clockMovedBack` error with the time that the clock is compared with. */
 export class ClockMovedBackError extends SeatifyError {
   declare readonly code: "clockMovedBack";
 
   /**
-   * The latest time that the application has seen, or the issue time of the license file when that is
+   * The latest time that the application has read, or the issue time of the license file when that is
    * later.
    */
   readonly latestSeenAt: Date;

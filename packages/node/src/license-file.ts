@@ -9,8 +9,8 @@ import { trimWhiteSpace } from "./trim.ts";
 /**
  * The algorithm of the license files of a policy.
  *
- * The application knows the algorithm of its license files from the policy. A file that names another
- * algorithm is not valid, because a file must never choose its own algorithm.
+ * The policy sets the algorithm of the license files. Use the same algorithm in the application. A file
+ * that names another algorithm is not valid, because the algorithm must never come from the file.
  */
 export type LicenseFileAlgorithm = "encrypted" | "plain";
 

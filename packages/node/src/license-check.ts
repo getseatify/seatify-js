@@ -56,7 +56,7 @@ export interface LicenseCheck {
 
   /**
    * The date that the License API signed the answer. You can store it as the latest time that the
-   * application has seen.
+   * application has read.
    */
   signedAt: Date;
 }
@@ -64,8 +64,8 @@ export interface LicenseCheck {
 /**
  * The state of a license.
  *
- * The API can get new statuses. A status that this version of the SDK does not know has the text that
- * the API sent.
+ * The API can get new statuses. A status that is not in this version of the SDK has the text that the API
+ * sent.
  *
  * - `active`: The license can be used, and its expiry date has not passed.
  * - `grace`: The expiry date has passed, but the grace period has not ended.
